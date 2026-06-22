@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Sequencer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="hero">
+        <div class="hero-badge">✦ Interactive Demo</div>
+        <h1>Animation <span class="gradient-text">Sequencer</span></h1>
+        <p class="hero-sub">Four animation patterns running in order — each one chained to the next using async/await.</p>
+        <button id="run-btn" onclick="runAllSequences()">
+            <span class="btn-icon">▶</span>
+            <span class="btn-label">Run All Sequences</span>
+            <span class="btn-progress"></span>
+        </button>
+    </div>
+
+    <div class="sequences-grid">
+
+        <!-- Sequence 1 -->
+        <div class="card" id="card-1">
+            <div class="card-header">
+                <div class="card-badge">01</div>
+                <div>
+                    <h3>Sequential Glow</h3>
+                    <p>Each node lights up one after another in a wave pattern.</p>
+                </div>
+            </div>
+            <div class="glow-container">
+                <div class="node glow-item" id="glow1">A</div>
+                <div class="connector"></div>
+                <div class="node glow-item" id="glow2">B</div>
+                <div class="connector"></div>
+                <div class="node glow-item" id="glow3">C</div>
+            </div>
+        </div>
+
+        <!-- Sequence 2 -->
+        <div class="card" id="card-2">
+            <div class="card-header">
+                <div class="card-badge">02</div>
+                <div>
+                    <h3>Linear Progression</h3>
+                    <p>A single element moves through a chain of visual states.</p>
+                </div>
+            </div>
+            <div class="stage">
+                <div id="box-linear" class="box">Idle</div>
+            </div>
+            <div class="step-track">
+                <div class="step" id="step-fade">Fade In</div>
+                <div class="step" id="step-scale">Scale Up</div>
+                <div class="step" id="step-slide">Slide Right</div>
+            </div>
+        </div>
+
+        <!-- Sequence 3 -->
+        <div class="card" id="card-3">
+            <div class="card-header">
+                <div class="card-badge">03</div>
+                <div>
+                    <h3>Cascade Effect</h3>
+                    <p>Items stagger in from below with a ripple delay.</p>
+                </div>
+            </div>
+            <div class="list-container">
+                <div class="list-item" id="item1">
+                    <span class="item-icon">◆</span> Item 1
+                </div>
+                <div class="list-item" id="item2">
+                    <span class="item-icon">◆</span> Item 2
+                </div>
+                <div class="list-item" id="item3">
+                    <span class="item-icon">◆</span> Item 3
+                </div>
+            </div>
+        </div>
+
+        <!-- Sequence 4 -->
+        <div class="card" id="card-4">
+            <div class="card-header">
+                <div class="card-badge">04</div>
+                <div>
+                    <h3>Conditional Branch</h3>
+                    <p>Simulates a network call with a 70% success rate.</p>
+                </div>
+            </div>
+            <div class="stage">
+                <div id="box-conditional" class="box">Idle</div>
+            </div>
+            <div class="outcome-row">
+                <div class="outcome success-pill">✓ Success</div>
+                <div class="outcome-divider">or</div>
+                <div class="outcome error-pill">✗ Failure</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
